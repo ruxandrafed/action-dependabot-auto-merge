@@ -15,14 +15,9 @@ inputs:
     default: .github/auto-merge.yml
     required: false
 
-  command:
-    description: The command to pass to Dependabot as a comment
+  merge-method:
+    description: The merge method to use (merge, squash, rebase)
     default: merge
-    required: false
-
-  botName:
-    description: The bot to tag in approve/comment message. You can use this to create your own merge bot.
-    default: dependabot
     required: false
 
   approve:
@@ -37,4 +32,4 @@ inputs:
 
 runs:
   using: docker
-  image: docker://ghcr.io/ahmadnassri/action-dependabot-auto-merge:2.6.6
+  image: Dockerfile

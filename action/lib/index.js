@@ -7,7 +7,7 @@ import github from '@actions/github'
 import parse from './parse.js'
 import config from './config.js'
 import dependencies from './dependencies.js'
-import { approve, comment } from './api.js'
+import { approve, merge } from './api.js'
 
 const workspace = process.env.GITHUB_WORKSPACE || '/github/workspace'
 
@@ -18,7 +18,7 @@ export default async function (inputs) {
   // init octokit
   const octokit = github.getOctokit(inputs.token)
 
-  // parse and determine what command to tell dependabot
+  // parse and determine if the PR should be merged
   const proceed = parse({
     title: pull_request.title,
     labels: pull_request.labels.map(label => label.name.toLowerCase()),
@@ -27,9 +27,10 @@ export default async function (inputs) {
   })
 
   if (proceed) {
-    const command = inputs.approve === 'true' ? approve : comment
-    const botName = inputs.botName || 'dependabot'
+    if (inputs.approve === 'true') {
+      await approve(octokit, repo, pull_request)
+    }
 
-    await command(octokit, repo, pull_request, `@${botName} ${inputs.command}`)
+    await merge(octokit, repo, pull_request, inputs.mergeMethod)
   }
 }

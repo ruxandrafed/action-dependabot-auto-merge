@@ -28,8 +28,7 @@ const inputs = {
   token: core.getInput('github-token', { required: true }),
   config: core.getInput('config', { required: false }),
   target: core.getInput('target', { required: false }),
-  command: core.getInput('command', { required: false }),
-  botName: core.getInput('botName', { required: false }),
+  mergeMethod: core.getInput('merge-method', { required: false }),
   approve: core.getInput('approve', { required: false })
 }
 
